@@ -1,8 +1,6 @@
-# Drivers
+​The generic lambda function is divided into multiple endpoints supported by following driver:
 ​
-The generic lambda function is divided into multiple endpoints supported by following driver:
-​
-### https
+## https
 ​
 This is the driver that resolves most of the common ETL requirements as most 3party services expose their data via HTTP over TLS via REST APIs.
 ​
@@ -39,7 +37,7 @@ HEADERS=(
 AS 'https://random-id.execute-api.dummy-region-1.amazonaws.com/prod-stage/https';
 ```
 ​
-### XML RPC
+## XML RPC
 ​
 | EF Headers    | Python Data types | Description                                                                           |
 | ------------- | ----------------- | ------------------------------------------------------------------------------------- |
@@ -64,7 +62,7 @@ CREATE SECURE EXTERNAL FUNCTION pypi_list_packages()
  AS 'https://random-id.execute-api.aws-region.amazonaws.com/prod/xml_rpc';
 ```
 ​
-### boto3
+## boto3
 ​
 | EF Headers    | Python Data Types | Description                                                 |
 | ------------- | ----------------- | ----------------------------------------------------------- |
@@ -91,7 +89,7 @@ CREATE SECURE EXTERNAL FUNCTION list_s3_objects()
  AS 'https://random-id.execute-api.aws-region.amazonaws.com/prod/boto3';
 ```
 ​
-### smtp
+## smtp
 ​
 | EF Headers        | Python Data Types | Description                                 |
 | ----------------- | ----------------- | ------------------------------------------- |
@@ -127,7 +125,7 @@ CREATE SECURE EXTERNAL FUNCTION send_mail()
  AS 'https://random-id.execute-api.aws-region.amazonaws.com/prod/smtp';
 ```
 ​
-### google api client
+## google api client
 ​
 | EF Headers             | Python Data Types | Description                    |
 | ---------------------- | ----------------- | ------------------------------ |
@@ -158,7 +156,7 @@ CREATE SECURE EXTERNAL FUNCTION get_doc()
 AS 'https://random-id.execute-api.aws-region.amazonaws.com/prod/google';
 ```
 ​
-### cloudwatch
+## cloudwatch
 ​
 | EF Headers   | Python Data Types | Description                                           |
 | ------------ | ----------------- | ----------------------------------------------------- |
@@ -188,7 +186,7 @@ CREATE SECURE EXTERNAL FUNCTION CPUUtilization()
 AS 'https://random-id.execute-api.aws-region.amazonaws.com/prod/cloudwatch_metric';
 ```
 ​
-### destination s3
+## destination s3
 ​
 | EF Headers    | Python Data Types | Description                |
 | ------------- | ----------------- | -------------------------- |
