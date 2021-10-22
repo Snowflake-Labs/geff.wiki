@@ -14,7 +14,7 @@ We invoke the external function with the following optional parameters:
 | `kwargs` | `str` / `Dict` | Represents any additional keyword arguments to be passed to |
 | `auth` | `str` / `Dict` / `None` | pinned authentication headers, e.g. {"host": "good.com", "bearer": "hunter2"} can be KMS ciphertext or Secrets Manager ARN to avoid Snowflake being able to retrieve secret or send anywhere other than pinned host |
 | `params` | `str` / `Dict` | query parameters passed to the |
-| `verbose` | `bool` | defaults to false, if set to true, returns {"headers": {...}, "body": ...} in lieu of just the body |
+| `verbose` | `bool` | defaults to `False`, if set to `True`, returns `{"headers": {...}, "body": ...}` in lieu of just the body |
 | `cursor` | `str` | OpenAPI standard cursor and parameter it should be assigned to in order to load the next page and aggregate the results before the return. |
 | `results-path` | `str` | if present, used to extract the results from a sub-path in the response. along with "cursor" or pagination headers, this allows for construction of results by iterating over multi-page responses |
 
