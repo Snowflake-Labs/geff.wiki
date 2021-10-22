@@ -1,6 +1,4 @@
-# GEFF
-​
-## Overview
+​# Overview
 ​
 Generic External Function Framework (GEFF) is an extensible framework that is meant to be used as a _generic remote service_ in implementing a Snowflake External Function (EF). The GEFF implementation we will cover is extensible and written in Python and deployed in an AWS Lambda.
 
