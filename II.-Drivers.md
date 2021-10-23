@@ -30,17 +30,24 @@ RETURNS NULL ON NULL INPUT
 VOLATILE
 MAX_BATCH_ROWS=1
 COMMENT='okta_api_connection: (path STRING) -> response'
-API_INTEGRATION=example_api_integration
+API_INTEGRATION=MY_API_INTEGRATION
 HEADERS=(
-  'base-url'='https://api.okta.com'
-  'url'='{0}'
-  'params'='{1}'
-  'auth'='{"host":"api.okta.com","authorization":"SSWS dummy-token"}'
+  'base-url' = 'https://api.okta.com'
+  'url'      = '{0}'
+  'params'   = '{1}'
+  'auth'     = '{"host":"api.okta.com","authorization":"SSWS dummy-token"}'
 )
 AS 'https://random-id.execute-api.dummy-region-1.amazonaws.com/prod-stage/https';
 ```
 
+NOTE: Without the `host` key in the `auth` dictionary the HTTPS driver will error out. This is to prevent the credentials from being shared with endpoints that they're not meant for.
 ​
+
+```json
+'auth' = '{"host":"api.okta.com","authorization":"SSWS dummy-token"}'   # Right
+
+'auth' = '{"authorization":"SSWS dummy-token"}'                         # Wrong
+```
 
 ## XML RPC
 
@@ -56,16 +63,16 @@ Example usage of the _xml rpc driver_:
 
 ```sql
 CREATE SECURE EXTERNAL FUNCTION pypi_list_packages()
- RETURNS VARIANT
- RETURNS NULL ON NULL INPUT
- VOLATILE
- COMMENT='https://warehouse.pypa.io/api-reference/xml-rpc.html'
- API_INTEGRATION=SEC_SNOWALERT_API_INTEGRATION
- HEADERS=(
-   'url'         = 'https://pypi.org/pypi'
-   'method-name' = 'list_packages'
- )
- AS 'https://random-id.execute-api.aws-region.amazonaws.com/prod/xml_rpc';
+RETURNS VARIANT
+RETURNS NULL ON NULL INPUT
+VOLATILE
+COMMENT='https://warehouse.pypa.io/api-reference/xml-rpc.html'
+API_INTEGRATION=MY_API_INTEGRATION
+HEADERS=(
+  'url'         = 'https://pypi.org/pypi'
+  'method-name' = 'list_packages'
+)
+AS 'https://random-id.execute-api.aws-region.amazonaws.com/prod/xml_rpc';
 ```
 
 ​
@@ -85,18 +92,18 @@ Example of the boto3 driver:
 
 ```sql
 CREATE SECURE EXTERNAL FUNCTION list_s3_objects()
- RETURNS VARIANT
- RETURNS NULL ON NULL INPUT
- VOLATILE
- COMMENT='https://warehouse.pypa.io/api-reference/xml-rpc.html'
- API_INTEGRATION=SEC_SNOWALERT_API_INTEGRATION
- HEADERS=(
-    'client-name' = 's3'
-    'method-name' = 'list_objects'
-    'region'      = 'us-west-1'
-    'Bucket'      = 'bucket-name'
- )
- AS 'https://random-id.execute-api.aws-region.amazonaws.com/prod/boto3';
+RETURNS VARIANT
+RETURNS NULL ON NULL INPUT
+VOLATILE
+COMMENT='https://warehouse.pypa.io/api-reference/xml-rpc.html'
+API_INTEGRATION=MY_API_INTEGRATION
+HEADERS=(
+  'client-name' = 's3'
+  'method-name' = 'list_objects'
+  'region'      = 'us-west-1'
+  'Bucket'      = 'bucket-name'
+)
+AS 'https://random-id.execute-api.aws-region.amazonaws.com/prod/boto3';
 ```
 
 ​
@@ -126,17 +133,17 @@ Example usage of the _smtp driver_:
 
 ```sql
 CREATE SECURE EXTERNAL FUNCTION send_mail()
- RETURNS VARIANT
- RETURNS NULL ON NULL INPUT
- VOLATILE
- API_INTEGRATION = API_INTEGRATION_NAME
- HEADERS=(
-  'user'='xxxx'
-  'password'='xxxx'
-  'sender_email'= 'user@gmail.com'
-  'recipient_email'='someone_else@gmail.com'
-  'text'='This is an example message'
- AS 'https://random-id.execute-api.aws-region.amazonaws.com/prod/smtp';
+RETURNS VARIANT
+RETURNS NULL ON NULL INPUT
+VOLATILE
+API_INTEGRATION = API_INTEGRATION_NAME
+HEADERS=(
+  'user'            = 'xxxx'
+  'password'        = 'xxxx'
+  'sender_email'    = 'user@gmail.com'
+  'recipient_email' = 'someone_else@gmail.com'
+  'text'            = 'This is an example message'
+AS 'https://random-id.execute-api.aws-region.amazonaws.com/prod/smtp';
 ```
 
 ​
@@ -144,28 +151,28 @@ CREATE SECURE EXTERNAL FUNCTION send_mail()
 ## google api client
 
 ​
-| EF Headers | Python Data Types | Description |
-| ---------------------- | ----------------- | ------------------------------ |
+| EF Header | Python Data Type | Description |
+| ------------------- | ----------------- | ------------------------------ |
 | `service_name` | `str` | Name of services |
 | `service_version` | `str` | Version of service |
-| `resource_name` | `str` | |
-| `method` | `str` | used get method |
-| `params` | `str` | query parameters passed |
+| `resource_name` | `str` | Google Resource Name |
+| `method` | `str` | Used get method |
+| `params` | `str` | Query parameters passed |
 | `service_account_info` | `str` | |
 | `without_subject` | `bool` | |
 | `scopes` | `str` | |
 | `subject` | `str` | |
-| `authorized_user_info` | `str` | user Authorisation Information |
+| `authorized_user_info` | `str` | User Authorisation Information |
 
 Example usage of the _google api client driver_:
 
 ```sql
 CREATE SECURE EXTERNAL FUNCTION get_doc()
- RETURNS VARIANT
- RETURNS NULL ON NULL INPUT
- VOLATILE
- API_INTEGRATION = API_INTEGRATION_NAME
- HEADERS=(
+RETURNS VARIANT
+RETURNS NULL ON NULL INPUT
+VOLATILE
+API_INTEGRATION = API_INTEGRATION_NAME
+HEADERS=(
   'service_name'            ='docs'
   'service_version'         ='v1'
   'authorized_user_info'    = 'xxxx'
@@ -193,11 +200,11 @@ Example usage of the _cloudwatch driver_:
 
 ```sql
 CREATE SECURE EXTERNAL FUNCTION CPUUtilization()
- RETURNS VARIANT
- RETURNS NULL ON NULL INPUT
- VOLATILE
- API_INTEGRATION = API_INTEGRATION_NAME
- HEADERS=(
+RETURNS VARIANT
+RETURNS NULL ON NULL INPUT
+VOLATILE
+API_INTEGRATION=MY_API_INTEGRATION
+HEADERS=(
   'name_space'   ='AWS/EC2'
   'dimensions'   ='{
     "Name": "InstanceId",
@@ -223,11 +230,11 @@ Example usage of the _destination s3 driver_:
 
 ```sql
 CREATE SECURE EXTERNAL FUNCTION pypi_list_packages()
- RETURNS VARIANT
- RETURNS NULL ON NULL INPUT
- VOLATILE
- API_INTEGRATION = API_INTEGRATION_NAME
- HEADERS=(
+RETURNS VARIANT
+RETURNS NULL ON NULL INPUT
+VOLATILE
+API_INTEGRATION = API_INTEGRATION_NAME
+HEADERS=(
   'destination'   =   's3://bucket_name'
   'batch_id'      =   'xxx'
   'content'       =  'This is an example'
