@@ -7,7 +7,7 @@
 This is the driver that resolves most of the common ETL requirements as most 3party services expose their data via HTTP over TLS via REST APIs.
 ​
 We invoke the external function with the following optional parameters:
-| EF Headers | Python Data types | Description |
+| EF Header | Python Data Type | Description |
 | ------------ | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `base-url` | `str` | is prepended to `url` unless it already starts with `base-url` |
 | `url` | `str` | is appended to `base-url`, unless it already starts with `base-url` |
