@@ -146,7 +146,8 @@ HEADERS=(
 AS 'https://a1b2c3d4.execute-api.aws-region.amazonaws.com/prod/smtp';
 ```
 
-​NOTE: If the `SMTP_HOST` isn't added to the `auth` dictionary, the SMTP driver errors out.
+​NOTE: If the `SMTP_HOST` isn't added to the `auth` dictionary, the SMTP driver errors out. This is to prevent the credentials from being shared with endpoints that they're not meant for.
+​
 
 ```json
 # Wrong
@@ -264,3 +265,5 @@ HEADERS=(
 AS 'https://a1b2c3d4.execute-api.aws-region.amazonaws.com/prod/destination_s3
 ';
 ```
+
+**NOTE**: All the values for EF `HEADERS` need to be strings without any new line separators.
