@@ -37,7 +37,7 @@ HEADERS=(
   'params'   = '{1}'
   'auth'     = '{"host":"api.okta.com","authorization":"SSWS dummy-token"}'
 )
-AS 'https://random-id.execute-api.dummy-region-1.amazonaws.com/prod-stage/https';
+AS 'https://a1b2c3d4.execute-api.dummy-region-1.amazonaws.com/prod-stage/https';
 ```
 
 NOTE: Without the `host` key in the `auth` dictionary the HTTPS driver will error out. This is to prevent the credentials from being shared with endpoints that they're not meant for.
@@ -72,7 +72,7 @@ HEADERS=(
   'url'         = 'https://pypi.org/pypi'
   'method-name' = 'list_packages'
 )
-AS 'https://random-id.execute-api.aws-region.amazonaws.com/prod/xml_rpc';
+AS 'https://a1b2c3d4.execute-api.aws-region.amazonaws.com/prod/xml_rpc';
 ```
 
 ​
@@ -103,7 +103,7 @@ HEADERS=(
   'region'      = 'us-west-1'
   'Bucket'      = 'bucket-name'
 )
-AS 'https://random-id.execute-api.aws-region.amazonaws.com/prod/boto3';
+AS 'https://a1b2c3d4.execute-api.aws-region.amazonaws.com/prod/boto3';
 ```
 
 ​
@@ -143,10 +143,33 @@ HEADERS=(
   'sender_email'    = 'user@gmail.com'
   'recipient_email' = 'someone_else@gmail.com'
   'text'            = 'This is an example message'
-AS 'https://random-id.execute-api.aws-region.amazonaws.com/prod/smtp';
+AS 'https://a1b2c3d4.execute-api.aws-region.amazonaws.com/prod/smtp';
 ```
 
-​
+​NOTE: If the `SMTP_HOST` isn't added to the `auth` dictionary, the SMTP driver errors out.
+
+```json
+# Wrong
+{
+  "SMTP_USERNAME": "smtp_username",
+  "SMTP_PASSWORD": "smpt_password"
+}
+
+# Wrong
+{
+  "SMTP_USERNAME": "smtp_username",
+  "SMTP_PASSWORD": "smpt_password",
+  "HOST": "a.b.com"
+}
+
+
+# Right
+{
+  "SMTP_USERNAME": "smtp_username",
+  "SMTP_PASSWORD": "smpt_password",
+  "SMTP_HOST": "smtp.host.com"
+}
+```
 
 ## google api client
 
@@ -160,8 +183,8 @@ AS 'https://random-id.execute-api.aws-region.amazonaws.com/prod/smtp';
 | `params` | `str` | Query parameters passed |
 | `service_account_info` | `str` | |
 | `without_subject` | `bool` | |
-| `scopes` | `str` | |
-| `subject` | `str` | |
+| `scopes` | `str` | OAuth Scopes |
+| `subject` | `str` | API Subject. |
 | `authorized_user_info` | `str` | User Authorisation Information |
 
 Example usage of the _google api client driver_:
@@ -173,12 +196,12 @@ RETURNS NULL ON NULL INPUT
 VOLATILE
 API_INTEGRATION = API_INTEGRATION_NAME
 HEADERS=(
-  'service_name'            ='docs'
-  'service_version'         ='v1'
+  'service_name'            = 'docs'
+  'service_version'         = 'v1'
   'authorized_user_info'    = 'xxxx'
-  'resource_name'           ='document_name'
-  'method'                  ='get'
-AS 'https://random-id.execute-api.aws-region.amazonaws.com/prod/google';
+  'resource_name'           = 'document_name'
+  'method'                  = 'get'
+AS 'https://a1b2c3d4.execute-api.aws-region.amazonaws.com/prod/google';
 ```
 
 ​
@@ -211,7 +234,7 @@ HEADERS=(
     "Value": "i-1234567890abcdef0"
   }'
   'name'         = 'CPUUtilization'
-AS 'https://random-id.execute-api.aws-region.amazonaws.com/prod/cloudwatch_metric';
+AS 'https://a1b2c3d4.execute-api.aws-region.amazonaws.com/prod/cloudwatch_metric';
 ```
 
 ​
@@ -238,6 +261,6 @@ HEADERS=(
   'destination'   =   's3://bucket_name'
   'batch_id'      =   'xxx'
   'content'       =  'This is an example'
-AS 'https://random-id.execute-api.aws-region.amazonaws.com/prod/destination_s3
+AS 'https://a1b2c3d4.execute-api.aws-region.amazonaws.com/prod/destination_s3
 ';
 ```
