@@ -14,7 +14,7 @@ We invoke the external function with the following optional parameters:
 | `method` | `str` | `GET`, `POST` are support methods at this time. |
 | `headers` | `str` / `Dict` | are request headers supported by HTTP [here](https://en.wikipedia.org/wiki/List_of_HTTP_header_fields). |
 | `kwargs` | `str` / `Dict` | Represents any additional keyword arguments to be passed to |
-| `auth` | `str` / `Dict` / `None` | pinned authentication headers, e.g. `{"host": "good.com", "bearer": "hunter2"}` can be KMS ciphertext or Secrets Manager ARN to avoid Snowflake being able to retrieve secret or send anywhere other than pinned host |
+| `auth` | `str` / `Dict` / `None` | pinned authentication headers, e.g. `{"host": "good.com", "bearer": "hunter2"}` can be KMS ciphertext or Secrets Manager ARN to avoid Snowflake being able to retrieve secret or send anywhere other than pinned host. Credentials can also be provided to GEFF via payload however if this is done then json cannot be passed, meaning that the request is an authentication only request.|
 | `params` | `str` / `Dict` | query parameters passed to the |
 | `verbose` | `bool` | defaults to `False`, if set to `True`, returns `{"headers": {...}, "body": ...}` in lieu of just the body |
 | `cursor` | `str` | OpenAPI standard cursor and parameter it should be assigned to in order to load the next page and aggregate the results before the return. |
