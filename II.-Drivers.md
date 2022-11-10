@@ -18,7 +18,7 @@ We invoke the external function with the following optional parameters:
 | `params` | `str` / `Dict` | query parameters passed to the |
 | `verbose` | `bool` | defaults to `False`, if set to `True`, returns `{"headers": {...}, "body": ...}` in lieu of just the body |
 | `cursor` | `str` | OpenAPI standard cursor and parameter it should be assigned to in order to load the next page and aggregate the results before the return. |
-| `results-path` | `str` | if present, used to extract the results from a sub-path in the response. along with "cursor" or pagination headers, this allows for construction of results by iterating over multi-page responses |
+| `results-path` | `str` | If present, used to extract the results from a sub-path in the response. along with "cursor" or pagination headers, this allows for construction of results by iterating over multi-page responses. <br/><br/> Additionally, `strftime` [flags](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes) can be added into the `results-path` to denote the date/time. Such as, a `%Y` in the path would get converted to the current year. Also, a prefix for the files being written in the `resuts-path` can be set, by adding it after the last `/` in the path. <br/> For example, a `results-path` such as `foo/bar/%Y-%m-%d/foobar` will write the file to `foo/bar/2022-11-10`, and the individual files will have `foobar` as the prefix. |
 
 Here’s an example invocation of the GEFF _https driver_:
 ​
