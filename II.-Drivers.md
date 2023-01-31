@@ -40,7 +40,7 @@ HEADERS=(
 AS 'https://a1b2c3d4.execute-api.dummy-region-1.amazonaws.com/prod-stage/https';
 ```
 
-NOTE: Without the `host` key in the `auth` dictionary the HTTPS driver will error out. This is to prevent the credentials from being shared with endpoints that they're not meant for.
+NOTE: When the HTTP driver uses an authentication credential, the `host` key is required to prevent it from being disclosed to the user. Additionally, there is a guarantee that the secret will only be used to authenticate by the mechanism it declares, i.e. a Slack API token e.g., won't be sent in the body of an HTTP request, only in the `auth` header.
 ​
 
 ```json
