@@ -29,7 +29,7 @@ CREATE SECURE EXTERNAL FUNCTION okta_api(path STRING, params STRING)
 For example, to ​make authenticated requests to [the GitHub REST API](https://docs.github.com/en/rest?apiVersion=2022-11-28), you can [create a secure external function](https://docs.snowflake.com/en/sql-reference/sql/create-external-function) with —
 
 ~~~sql
-CREATE SECURE EXTERNAL FUNCTION github_api_get(path STRING)
+CREATE EXTERNAL FUNCTION github_api_get(path STRING)
   RETURNS VARIANT
   RETURNS NULL ON NULL INPUT
   VOLATILE
