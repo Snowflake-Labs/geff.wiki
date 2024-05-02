@@ -34,7 +34,7 @@ CREATE EXTERNAL FUNCTION github_api_get(path STRING)
   VOLATILE
   API_INTEGRATION=SECENG_AUDITOR
   HEADERS=(
-    'method'   = 'get'
+    'method'   = 'GET'
     'base-url' = 'https://api.github.com'
     'auth'     = 'arn:aws:secretsmanager:us-west-2:123456789098:secret:prod/snowflake-automation/github-pat/gh-sa-seceng-auditor'
     'url'      = '{0}'
