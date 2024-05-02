@@ -12,7 +12,6 @@ CREATE SECURE EXTERNAL FUNCTION okta_api(path STRING, params STRING)
   RETURNS VARIANT
   RETURNS NULL ON NULL INPUT
   VOLATILE
-  COMMENT='okta_api: (path STRING) -> response'
   API_INTEGRATION=SECENG_AUDITOR
   HEADERS=(
     'base-url' = 'https://api.okta.com'
@@ -20,7 +19,7 @@ CREATE SECURE EXTERNAL FUNCTION okta_api(path STRING, params STRING)
     'params'   = '{1}'
     'auth'     = '{"host":"api.okta.com", "authorization":"SSWS <token>"}'
   )
-  AS 'https://a1b2c3d4.execute-api.region-1.amazonaws.com/prod/https'
+  AS 'https://a1b2c3d4.execute-api.us-west-2.amazonaws.com/prod/https'
 ;
 ~~~
 
@@ -35,10 +34,10 @@ CREATE EXTERNAL FUNCTION github_api_get(path STRING)
   VOLATILE
   API_INTEGRATION=SECENG_AUDITOR
   HEADERS=(
-    'method'='get'
-    'auth'='arn:aws:secretsmanager:us-west-2:123456789098:secret:prod/snowflake-automation/github-pat/gh-sa-seceng-auditor'
-    'base-url'='https://api.github.com'
-    'url'='{0}'
+    'method'   = 'get'
+    'base-url' = 'https://api.github.com'
+    'auth'     = 'arn:aws:secretsmanager:us-west-2:123456789098:secret:prod/snowflake-automation/github-pat/gh-sa-seceng-auditor'
+    'url'      = '{0}'
   )
   AS 'https://a1b2c3d4.execute-api.us-west-2.amazonaws.com/prod/https';
 ;
