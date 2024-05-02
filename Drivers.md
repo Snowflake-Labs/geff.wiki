@@ -12,8 +12,8 @@ CREATE SECURE EXTERNAL FUNCTION okta_api(path STRING, params STRING)
   RETURNS VARIANT
   RETURNS NULL ON NULL INPUT
   VOLATILE
-  API_INTEGRATION=SECENG_AUDITOR
-  HEADERS=(
+  API_INTEGRATION = SECENG_AUDITOR
+  HEADERS = (
     'base-url' = 'https://api.okta.com'
     'url'      = '{0}'
     'params'   = '{1}'
@@ -32,8 +32,8 @@ CREATE EXTERNAL FUNCTION github_api_get(path STRING)
   RETURNS VARIANT
   RETURNS NULL ON NULL INPUT
   VOLATILE
-  API_INTEGRATION=SECENG_AUDITOR
-  HEADERS=(
+  API_INTEGRATION = SECENG_AUDITOR
+  HEADERS = (
     'method'   = 'GET'
     'base-url' = 'https://api.github.com'
     'auth'     = 'arn:aws:secretsmanager:us-west-2:123456789098:secret:prod/snowflake-automation/github-pat/gh-sa-seceng-auditor'
