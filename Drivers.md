@@ -1,7 +1,7 @@
 ​The generic lambda function is divided into multiple endpoints supported by following driver:
 ​
 
-## https (​[full docs](https://github.com/Snowflake-Labs/geff/wiki/Driver:-https))
+## https
 
 The [https driver](https://github.com/Snowflake-Labs/geff/blob/main/lambda_src/drivers/process_https.py) encapsulates requests to REST APIs via HTTP over TLS.
 
