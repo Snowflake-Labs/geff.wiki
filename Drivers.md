@@ -68,8 +68,8 @@ While declaring an EF as `SECURE` controls secrets access via Snowflake RBAC by 
 
 We invoke the external function with the following optional parameters —
 
-| EF Header | Python Data Type | Description |
-| ------------ | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| EF Header | Type | Description |
+| --------- | ---- | ----------- |
 | `base-url` | `str` | is prepended to `url` unless it already starts with `base-url` |
 | `url` | `str` | is appended to `base-url`, unless it already starts with `base-url` |
 | `method` | `str` | `GET`, `POST` are support methods at this time. |
@@ -82,7 +82,7 @@ We invoke the external function with the following optional parameters —
 | `results-path` | `str` | If present, used to extract the results from a sub-path in the response. along with "cursor" or pagination headers, this allows for the construction of results by iterating over multi-page responses. <br/><br/> Additional functionality: <br/> 1. Prefixes: A prefix for non-JSON files being written in the `results-path` can be set, by adding it after the last `/` in the path. <br/> E.g. a `results-path` such as `foo/bar/foobar` will write the responses to `foo/bar/`, and the individual files will have `foobar` as the prefix.  <br/> <br/> 2. Parameters: <br/> - strftime [flags](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes): These can be added to the `results-path` to denote the date/time. Such as, a `%Y` in the path would get converted to the current year. E.g. `foo/bar/%Y-%m-%d/` will write the responses to `foo/bar/2022-11-10`. <br/> - hash: A `{hash}` in the `results-path` gets replaced by the sha256 hash of the response. <br/> - batch_id: A `{batch_id}` in the `results-path` gets replaced by the batch-id of the request. <br/> - row_index: A `{row_index}` in the `results-path` gets replaced by the row index of a request belonging to a particular batch. <br/><br/> NOTE: For JSON responses, `{batch_id}` and `{row_index}` are present by default in the filename.
 | `destination-uri` | `str` | It is an filesystem style path within an s3 bucket. Ex. `s3://my-bucket/my/prefix/path` |
 | `destination-metadata` | `str` | similar to `results-path` in that it picks out what to return to the Snowflake EF invoker, except it is unaffected by `destination-uri` |
-​
+
 ## XML RPC
 
 | EF Headers | Python Data types | Description |
